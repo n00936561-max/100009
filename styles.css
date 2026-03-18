@@ -1,0 +1,84 @@
+/* YouTube Ad Blocker - Injected Stylesheet
+   Hides ad-related DOM elements on YouTube */
+
+/* ── Video player ad overlays ──────────────────────────────────────────── */
+.ytp-ad-overlay-container,
+.ytp-ad-text-overlay,
+.ytp-ad-image-overlay,
+.ytp-ad-overlay-slot,
+.ytp-ad-overlay-close-container,
+.ytp-ad-overlay-image {
+  display: none !important;
+}
+
+/* ── Player bottom banner ads ───────────────────────────────────────────── */
+.ytp-ad-progress,
+.ytp-ad-progress-list {
+  display: none !important;
+}
+
+/* ── Sidebar / feed ad cards ────────────────────────────────────────────── */
+ytd-ad-slot-renderer,
+ytd-display-ad-renderer,
+ytd-action-companion-ad-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-video-renderer,
+ytd-compact-promoted-video-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+ytd-statement-banner-renderer,
+ytd-banner-promo-renderer,
+ytd-video-masthead-ad-v3-renderer,
+ytd-video-masthead-ad-primary-video-renderer {
+  display: none !important;
+}
+
+/* ── Masthead / header ads ──────────────────────────────────────────────── */
+#masthead-ad,
+.ytd-masthead-ad-v4-renderer {
+  display: none !important;
+}
+
+/* ── Player ads container ───────────────────────────────────────────────── */
+#player-ads,
+#search-ads,
+.ytd-player-legacy-desktop-watch-ads-renderer {
+  display: none !important;
+}
+
+/* ── Shopping shelf ads ─────────────────────────────────────────────────── */
+ytd-product-details-image-renderer,
+ytd-merch-shelf-renderer {
+  display: none !important;
+}
+
+/* ── Info panel ads (right sidebar) ─────────────────────────────────────── */
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"] {
+  display: none !important;
+}
+
+/* ── Ad attribution labels ──────────────────────────────────────────────── */
+.ytd-ad-slot-renderer [aria-label="Ad"],
+span.ytd-badge-supported-renderer:has-text("Ad") {
+  display: none !important;
+}
+
+/* ── Ticket shelf / event ads ───────────────────────────────────────────── */
+ytd-ticket-shelf-renderer {
+  display: none !important;
+}
+
+/* ── Mobile-style card ads in grid ─────────────────────────────────────── */
+ytd-rich-item-renderer:has([aria-label*=" - Ad"]) {
+  display: none !important;
+}
+
+/* ── Shorts feed ad slots ───────────────────────────────────────────────── */
+ytd-reel-shelf-renderer:has(ytd-ad-slot-renderer) {
+  display: none !important;
+}
+
+/* ── Promoted channel links ─────────────────────────────────────────────── */
+.ytd-promoted-sparkles-text-search-renderer {
+  display: none !important;
+}
