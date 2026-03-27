@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube AdBlocker</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 260px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f1f1f1;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    header .logo {
+      width: 28px;
+      height: 28px;
+      background: #cc0000;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header .logo svg {
+      fill: #fff;
+    }
+
+    header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toggle-label {
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .toggle-label strong {
+      display: block;
+      font-size: 14px;
+      color: #f1f1f1;
+      margin-bottom: 2px;
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #555;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    input:checked + .slider {
+      background: #cc0000;
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .status-text {
+      font-size: 12px;
+      margin-top: 10px;
+      color: #888;
+      text-align: center;
+    }
+
+    .status-text span {
+      font-weight: 600;
+    }
+
+    .status-text span.on  { color: #4caf50; }
+    .status-text span.off { color: #f44336; }
+
+    footer {
+      font-size: 11px;
+      color: #555;
+      text-align: center;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <!-- Simple shield icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16">
+        <path d="M12 2L4 5v6c0 5.25 3.5 10.15 8 11.35C16.5 21.15 20 16.25 20 11V5l-8-3z"/>
+      </svg>
+    </div>
+    <h1>YouTube AdBlocker</h1>
+  </header>
+
+  <div class="card">
+    <div class="toggle-row">
+      <label class="toggle-label" for="toggle">
+        <strong>Ad Blocking</strong>
+        Block ads &amp; trackers
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="toggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <p class="status-text" id="status-text">
+      Status: <span class="on" id="status-badge">Active</span>
+    </p>
+  </div>
+
+  <footer>Reload YouTube tabs after toggling.</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
